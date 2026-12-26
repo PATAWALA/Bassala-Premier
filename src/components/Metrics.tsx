@@ -34,14 +34,14 @@ export default function Metrics() {
   }, []);
 
   return (
-    <dl ref={ref} className="grid grid-cols-2 gap-3 md:grid-cols-4">
+    <dl ref={ref} className="container-x grid grid-cols-2 gap-x-6 gap-y-8 py-10 md:grid-cols-4">
       {METRICS.map((m) => (
-        <div key={m.label} className="card flex flex-col-reverse p-4 md:p-5">
+        <div key={m.label} className="flex flex-col-reverse border-l-2 border-gold pl-4">
           <dt className="text-sm text-muted">{m.label}</dt>
-          <dd className="font-display text-3xl font-extrabold tabular-nums md:text-4xl">
+          <dd className="poster text-4xl tabular-nums md:text-5xl">
             {m.prefix}
             <span data-count={m.value}>{m.value}</span>
-            <span className="text-gold">{m.suffix}</span>
+            {m.suffix}
           </dd>
         </div>
       ))}

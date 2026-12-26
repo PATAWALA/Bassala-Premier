@@ -1,11 +1,11 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Plus_Jakarta_Sans } from "next/font/google";
+import { Anton, Inter } from "next/font/google";
 import "./globals.css";
 import { availableImages } from "@/lib/assets";
 import { SITE } from "@/lib/site";
 
 const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
-const jakarta = Plus_Jakarta_Sans({ variable: "--font-jakarta", subsets: ["latin"] });
+const anton = Anton({ variable: "--font-anton", subsets: ["latin"], weight: "400" });
 
 const title = "Bassala Premier — Média digital terrain & showbiz à Abidjan";
 const description =
@@ -29,7 +29,7 @@ export const viewport: Viewport = { themeColor: "#090b0e" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="fr" className={`${inter.variable} ${jakarta.variable}`} data-scroll-behavior="smooth">
+    <html lang="fr" className={`${inter.variable} ${anton.variable}`} data-scroll-behavior="smooth">
       <body className="font-sans antialiased">{children}</body>
     </html>
   );

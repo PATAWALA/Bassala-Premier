@@ -15,10 +15,10 @@ export default function Footer() {
   const link = "inline-flex min-h-11 items-center hover:text-gold";
 
   return (
-    <footer className="border-t border-line bg-surface py-12">
+    <footer className="border-t border-line py-12">
       <div className="container-x grid gap-8 md:grid-cols-3">
         <div>
-          <p className="font-display text-xl font-extrabold">BASSALA <span className="text-gold">PREMIER</span></p>
+          <p className="poster text-3xl">Bassala <span className="text-gold">Premier</span></p>
           <p className="mt-2 text-sm text-muted">{SITE.person} • Média digital terrain<br />{SITE.city}</p>
         </div>
         <ul className="text-sm">
@@ -28,9 +28,9 @@ export default function Footer() {
         </ul>
         <div>
           {SITE.mediaKit ? (
-            <a href={SITE.mediaKit} download className="btn btn-ghost text-sm">Télécharger le Media Kit (PDF)</a>
+            <a href={SITE.mediaKit} download className="btn btn-line text-sm">Télécharger le Media Kit (PDF)</a>
           ) : (
-            <button type="button" onClick={() => setNotice(true)} className="btn btn-ghost text-sm">Télécharger le Media Kit (PDF)</button>
+            <button type="button" onClick={() => setNotice(true)} className="btn btn-line text-sm">Télécharger le Media Kit (PDF)</button>
           )}
         </div>
       </div>
@@ -43,7 +43,7 @@ export default function Footer() {
         </details>
       </div>
       <div role="status" className="fixed inset-x-4 bottom-4 z-50 mx-auto max-w-sm">
-        {notice && <p className="glass rounded-xl px-4 py-3 text-sm">Le Media Kit arrive bientôt. Demandez-le sur WhatsApp au {SITE.phoneDisplay}.</p>}
+        {notice && <p className="bg-paper px-4 py-3 text-sm text-cinema">Le Media Kit arrive bientôt. Demandez-le sur WhatsApp au {SITE.phoneDisplay}.</p>}
       </div>
     </footer>
   );

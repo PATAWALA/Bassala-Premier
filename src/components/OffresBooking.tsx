@@ -3,7 +3,6 @@
 import { useState } from "react";
 import { OFFERS, SITE } from "@/lib/site";
 import { buildMessage, whatsappUrl, type Booking } from "@/lib/whatsapp";
-import SectionTitle from "./SectionTitle";
 
 const EMPTY: Booking = { name: "", service: "", date: "", place: "", details: "" };
 const PLACES = ["Abidjan", "Intérieur du pays", "International"];
@@ -85,23 +84,21 @@ export default function OffresBooking() {
 
   return (
     <>
-      <section id="offres" className="py-16 md:py-24">
+      <section id="offres" className="bg-paper py-16 text-cinema md:py-24">
         <div className="container-x">
-          <div>
-            <SectionTitle eyebrow="Offres pro" title="Trois façons de travailler ensemble" intro="Chaque prestation est ajustée à votre objectif. Tarif sur devis." />
-          </div>
-          <ul className="grid gap-5 lg:grid-cols-3">
+          <h2 className="poster text-4xl md:text-6xl">Offres pro</h2>
+          <p className="mt-3 text-lg text-cinema/75">Chaque prestation est ajustée à votre objectif. Tarif sur devis.</p>
+          <ul className="mt-10 border-t-2 border-cinema">
             {OFFERS.map((o) => (
-              <li key={o.id} className={`card flex flex-col p-6 ${o.featured ? "border-gold/60" : ""}`}>
-                {o.featured && <p className="mb-3 self-start rounded-full bg-gold px-3 py-1 text-xs font-bold text-cinema">Pour les annonceurs</p>}
-                <h3 className="font-display text-xl font-bold">{o.name}</h3>
-                <p className="mt-2 text-sm text-muted">{o.pitch}</p>
-                <ul className="mt-5 flex-1 space-y-2 text-sm">
-                  {o.features.map((f) => (
-                    <li key={f} className="flex gap-2"><span aria-hidden className="text-gold">✓</span>{f}</li>
-                  ))}
+              <li key={o.id} className="grid gap-4 border-b border-cinema/25 py-8 lg:grid-cols-[1.2fr_1fr_auto] lg:items-center lg:gap-10">
+                <div>
+                  <h3 className="poster text-2xl md:text-3xl">{o.name}</h3>
+                  <p className="mt-2 max-w-md text-cinema/75">{o.pitch}</p>
+                </div>
+                <ul className="space-y-1 font-medium">
+                  {o.features.map((f) => <li key={f}>{f}</li>)}
                 </ul>
-                <button type="button" onClick={() => selectOffer(o.name)} className={`btn mt-6 ${o.featured ? "btn-gold" : "btn-ghost"}`}>
+                <button type="button" onClick={() => selectOffer(o.name)} className="btn btn-dark">
                   Sélectionner cette offre
                 </button>
               </li>
@@ -110,15 +107,16 @@ export default function OffresBooking() {
         </div>
       </section>
 
-      <section id="contact" className="border-t border-line py-16 md:py-24">
-        <div className="container-x grid gap-10 lg:grid-cols-[1fr_1.3fr]">
+      <section id="contact" className="py-16 md:py-24">
+        <div className="container-x grid gap-10 lg:grid-cols-[1fr_1.2fr]">
           <div>
-            <SectionTitle eyebrow="Booking & contact express" title="Parlons de votre projet" intro="Remplissez le formulaire : votre message s'ouvre dans WhatsApp, prêt à envoyer." />
-            <p className="text-sm text-muted">Vous préférez appeler ?</p>
-            <a href={SITE.phoneHref} className="mt-1 inline-block py-2 font-display text-2xl font-extrabold text-gold">{SITE.phoneDisplay}</a>
+            <h2 className="poster text-4xl md:text-6xl">Parlons de votre projet</h2>
+            <p className="mt-4 max-w-sm text-muted">Remplissez le formulaire : votre message s&apos;ouvre dans WhatsApp, prêt à envoyer.</p>
+            <p className="mt-8 text-sm text-muted">Vous préférez appeler ?</p>
+            <a href={SITE.phoneHref} className="poster inline-block py-2 text-3xl text-gold">{SITE.phoneDisplay}</a>
           </div>
 
-          <form onSubmit={submit} noValidate className="card space-y-5 p-5 md:p-8">
+          <form onSubmit={submit} noValidate className="space-y-6">
             {field("name", "Nom / Entreprise ou organisation", <input {...a11y("name")} onChange={(e) => update("name", e.target.value)} autoComplete="organization" />)}
             {field("service", "Type de prestation", (
               <select {...a11y("service")} onChange={(e) => update("service", e.target.value)}>
@@ -139,12 +137,12 @@ export default function OffresBooking() {
             <button type="submit" className="btn btn-gold w-full">Envoyer sur WhatsApp</button>
 
             {message && (
-              <div className="rounded-xl border border-gold/40 p-4">
+              <div className="border-l-4 border-gold pl-4">
                 <p className="text-sm font-semibold">Récapitulatif</p>
                 <pre className="mt-2 whitespace-pre-wrap break-words font-sans text-sm text-muted">{message}</pre>
                 <div className="mt-4 flex flex-col gap-3 sm:flex-row">
                   <a href={whatsappUrl(message)} target="_blank" rel="noopener noreferrer" className="btn btn-gold text-sm">Ouvrir WhatsApp</a>
-                  <button type="button" onClick={copy} className="btn btn-ghost text-sm">Copier le message</button>
+                  <button type="button" onClick={copy} className="btn btn-line text-sm">Copier le message</button>
                 </div>
                 <p role="status" className="mt-2 text-sm text-gold">{copyState}</p>
               </div>
