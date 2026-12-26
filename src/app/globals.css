@@ -1,0 +1,102 @@
+@import "tailwindcss";
+
+/* Palette et typographies (équivalent Tailwind 4 de tailwind.config) */
+@theme {
+  --color-cinema: #090b0e;
+  --color-surface: #12151c;
+  --color-line: rgb(255 255 255 / 0.08);
+  --color-gold: #f59e0b;
+  --color-rec: #ef4444;
+  --color-ink: #f8fafc;
+  --color-muted: #94a3b8;
+}
+
+@theme inline {
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-display: var(--font-jakarta), system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+  color-scheme: dark;
+}
+body {
+  background: var(--color-cinema);
+  color: var(--color-ink);
+}
+:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 3px;
+}
+::selection {
+  background: var(--color-gold);
+  color: var(--color-cinema);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: var(--color-cinema); }
+::-webkit-scrollbar-thumb { background: #2a303c; border-radius: 99px; border: 2px solid var(--color-cinema); }
+::-webkit-scrollbar-thumb:hover { background: var(--color-gold); }
+
+@utility container-x {
+  width: min(1180px, 100% - 2rem);
+  margin-inline: auto;
+}
+@utility glass {
+  background: rgb(18 21 28 / 0.72);
+  backdrop-filter: blur(14px);
+  border: 1px solid var(--color-line);
+}
+@utility card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: 1.25rem;
+}
+@utility btn {
+  display: inline-flex;
+  min-height: 3rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 999px;
+  padding: 0.75rem 1.4rem;
+  font-weight: 700;
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.2s, background-color 0.2s, border-color 0.2s;
+  &:active { transform: scale(0.97); }
+}
+@utility btn-gold {
+  background: var(--color-gold);
+  color: var(--color-cinema);
+  &:hover { background: #fbbf24; }
+}
+@utility btn-ghost {
+  border: 1px solid rgb(255 255 255 / 0.18);
+  &:hover { border-color: var(--color-gold); }
+}
+@utility field {
+  width: 100%;
+  min-height: 3rem;
+  border-radius: 0.75rem;
+  border: 1px solid rgb(255 255 255 / 0.14);
+  background: var(--color-cinema);
+  padding: 0.75rem 0.9rem;
+  font-size: 1rem; /* 16px : évite le zoom automatique sur iPhone */
+  &:focus { border-color: var(--color-gold); outline: none; }
+  &[aria-invalid="true"] { border-color: var(--color-rec); }
+}
+
+/* Apparition au défilement (activée seulement si JavaScript est disponible) */
+.reveal-hidden { opacity: 0; transform: translateY(24px); }
+.reveal { transition: opacity 0.6s ease, transform 0.6s ease; }
+
+dialog::backdrop { background: rgb(0 0 0 / 0.8); backdrop-filter: blur(6px); }
+body:has(dialog[open]) { overflow: hidden; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
