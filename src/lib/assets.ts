@@ -5,6 +5,7 @@ export const IMAGE_FILES = [
   "hero-bassala.png",
   "hero-bassala.jpg",
   "about-tournage.jpg",
+  "marque.jpg",
   "projet-1.jpg",
   "projet-2.jpg",
   "projet-3.jpg",

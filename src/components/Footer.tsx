@@ -36,7 +36,7 @@ export default function Footer() {
       </div>
       <div className="container-x mt-10 border-t border-line pt-6 text-xs text-muted">
         <p>© 2026 {SITE.name}. Tous droits réservés.</p>
-        <p className="mt-1">Certaines photos sont des illustrations libres de droit (StockSnap, Wikimedia Commons).</p>
+        <p className="mt-1">Certaines photos sont des illustrations libres de droit (StockSnap, Wikimedia Commons). Poteries : <a className="underline" href="https://commons.wikimedia.org/wiki/File:Tajines_in_a_pottery_shop_in_Morocco.jpg" target="_blank" rel="noopener noreferrer">{"Jafri Ali"}</a>, CC BY-SA 4.0, image recadrée.</p>
         <details className="mt-2">
           <summary className="cursor-pointer py-2">Mentions légales</summary>
           <p>Éditeur : {SITE.person} ({SITE.name}), {SITE.city}. Contact : {SITE.phoneDisplay}. Hébergeur : à compléter avant la mise en ligne. Le formulaire n&apos;enregistre aucune donnée sur ce site : les informations saisies sont transmises par WhatsApp.</p>

@@ -8,6 +8,7 @@ Tant qu'un fichier manque, un placeholder « viseur caméra » s'affiche à sa p
 | `hero-bassala.png`   | Haut de page, détourée (prioritaire)  | 1200 × 1500 | 4:5    |
 | `hero-bassala.jpg`   | Moniteur du haut de page    | 1200 × 1500 | 4:5    |
 | `about-tournage.jpg` | Bloc « Accès VIP »          | 1600 × 1000 | 16:10  |
+| `marque.jpg`         | Bloc « Force de frappe »    | 1200 × 900  | 4:3    |
 | `projet-1.jpg`       | Concert au stade            | 1200 × 900  | 4:3    |
 | `projet-2.jpg`       | Immersion immobilier        | 1200 × 900  | 4:3    |
 | `projet-3.jpg`       | Gala VIP                    | 1200 × 900  | 4:3    |
