@@ -2,6 +2,7 @@ import { existsSync } from "node:fs";
 import path from "node:path";
 
 export const IMAGE_FILES = [
+  "hero-bassala.png",
   "hero-bassala.jpg",
   "about-tournage.jpg",
   "projet-1.jpg",

@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Media from "./Media";
 import Metrics from "./Metrics";
 
@@ -26,7 +27,14 @@ export default function Hero({ images }: { images: string[] }) {
           </div>
         </div>
 
-        {/* Moniteur caméra. REMPLACER PAR : public/assets/img/hero-bassala.jpg */}
+        {/* Photo détourée (fond transparent) : public/assets/img/hero-bassala.png
+            Sinon, moniteur caméra avec public/assets/img/hero-bassala.jpg */}
+        {images.includes("hero-bassala.png") ? (
+          <div data-asset="hero-bassala.png" className="relative mx-auto aspect-[4/5] w-full max-w-md self-end">
+            <div aria-hidden className="absolute inset-x-6 bottom-6 top-1/4 rounded-full bg-gold/20 blur-[90px]" />
+            <Image src="/assets/img/hero-bassala.png" alt="Bassala Premier" fill sizes="(max-width: 768px) 100vw, 450px" preload className="object-contain object-bottom [mask-image:linear-gradient(to_bottom,black_82%,transparent)]" />
+          </div>
+        ) : (
         <figure className="card mx-auto w-full max-w-md p-3">
           <div className="flex items-center justify-between px-1 pb-3 font-mono text-xs">
             <span className="flex items-center gap-2"><span className="h-2 w-2 animate-pulse rounded-full bg-rec" />REC</span>
@@ -42,6 +50,7 @@ export default function Hero({ images }: { images: string[] }) {
           </div>
           <figcaption className="px-1 pt-3 font-mono text-xs text-muted">BASSALA PREMIER • ABIDJAN, CI</figcaption>
         </figure>
+        )}
       </div>
 
       <div className="container-x relative pb-12">

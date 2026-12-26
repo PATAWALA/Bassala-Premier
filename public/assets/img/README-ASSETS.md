@@ -1,10 +1,11 @@
 # Images à déposer dans ce dossier
 
-Respecter exactement les noms (minuscules, extension `.jpg`).
+Respecter exactement les noms (minuscules, extension comprise).
 Tant qu'un fichier manque, un placeholder « viseur caméra » s'affiche à sa place.
 
 | Fichier              | Emplacement                 | Dimensions  | Ratio  |
 |----------------------|-----------------------------|-------------|--------|
+| `hero-bassala.png`   | Haut de page, détourée (prioritaire)  | 1200 × 1500 | 4:5    |
 | `hero-bassala.jpg`   | Moniteur du haut de page    | 1200 × 1500 | 4:5    |
 | `about-tournage.jpg` | Bloc « Accès VIP »          | 1600 × 1000 | 16:10  |
 | `projet-1.jpg`       | Concert au stade            | 1200 × 900  | 4:3    |
